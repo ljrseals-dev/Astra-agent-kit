@@ -1,0 +1,23 @@
+flowchart TD
+    Human[Human] --> Lead
+    Lead --> Router{Route}
+    Router -->|research| Researcher
+    Router -->|build| Builder
+    Router -->|review| Reviewer
+    Researcher --> Checker
+    Builder --> Checker
+    Reviewer --> Checker
+    Checker -->|pass| Lead
+    Checker -->|fail round 1-2| AgentFix[Right Agent]
+    AgentFix --> Checker
+    Checker -->|still fail| Human
+    Lead --> Human
+
+    classDef human fill:#f9f,stroke:#333
+    classDef lead fill:#bbf,stroke:#333
+    classDef worker fill:#bfb,stroke:#333
+    classDef check fill:#fbb,stroke:#333
+    class Human human
+    class Lead lead
+    class Researcher,Builder,Reviewer worker
+    class Checker check
